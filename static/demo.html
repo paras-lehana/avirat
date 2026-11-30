@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Avirat demo · the factory that never stops</title>
+  <meta name="description" content="Watch Avirat: six Gemini agents watch machines, robots, vision cameras and suppliers, test every fix on a digital twin and hand a person one plan. BUILD 2036, Manufacturing Renaissance.">
+  <meta name="theme-color" content="#0b0d12">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Avirat · the factory that never stops">
+  <meta property="og:description" content="Six Gemini agents across maintenance, vision quality, supply chain, energy, flow and robotics. Checked by a simulator, approved by a named person.">
+  <meta property="og:image" content="https://avirat.aidhunik.com/static/video/avirat-demo-poster.jpg">
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css?v=1.0.0">
+  <script>
+    try { const t = localStorage.getItem("gemba-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <style>
+    /* Demo page: the app's andon tokens; the six agent threads are the only decorative colour. */
+    html, body { height: auto; }
+    body { min-height: 100dvh; }
+    .d-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .d-bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--panel) 92%, transparent);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .d-bar .d-wrap { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+    .d-bar .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 650; }
+    .d-bar nav { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+    .threads5 { display: grid; grid-template-columns: repeat(6, 1fr); height: 3px; }
+    .threads5 i:nth-child(1) { background: var(--rel); } .threads5 i:nth-child(2) { background: var(--qual); }
+    .threads5 i:nth-child(3) { background: var(--sup); } .threads5 i:nth-child(4) { background: var(--ene); }
+    .threads5 i:nth-child(5) { background: var(--flow); } .threads5 i:nth-child(6) { background: var(--robo); }
+    .player video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+    .player .soon { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: #e8ecf4; z-index: 2; }
+
+    .d-hero { padding-block: 28px 8px; display: grid; gap: 14px; }
+    .eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+    .d-hero h1 { font-size: clamp(28px, 6.2vw, 52px); line-height: 1.06; letter-spacing: -.025em; font-weight: 700; max-width: 20ch; }
+    .d-hero h1 em { font-style: normal; color: var(--accent); }
+    :root[data-theme="light"] .d-hero h1 em { color: var(--rel); }
+    .d-lede { font-size: clamp(16px, 2.2vw, 19px); color: var(--text-dim); max-width: 62ch; }
+    .d-lede b { color: var(--text); font-weight: 600; }
+
+    .player { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000;
+      border: 1px solid var(--border-2); box-shadow: var(--shadow); margin-top: 6px; }
+    .player img, .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+    .player button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+    .player button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,15,.05) 40%, rgba(5,8,15,.65)); }
+    .play { position: absolute; z-index: 2; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 10px;
+      min-height: 48px; padding: 0 20px 0 16px; border-radius: 999px; background: #f4e8c1; color: #14110a; font-weight: 650; font-size: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.45); transition: transform .25s var(--ease); }
+    .play i { font-style: normal; font-size: 18px; }
+    .player button:hover .play, .player button:focus-visible .play { transform: scale(1.05); }
+    .player .cap { position: absolute; z-index: 2; right: 16px; bottom: 26px; color: #fff; font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,.7); }
+    @media (max-width: 520px) { .player .cap { display: none; } .play { left: 12px; bottom: 12px; min-height: 44px; font-size: 15px; } }
+
+    .d-ctas { display: flex; gap: 10px; flex-wrap: wrap; padding: 14px 0 6px; }
+    .d-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px; text-decoration: none;
+      font-weight: 600; border: 1px solid var(--border-2); color: var(--text); background: var(--panel-2); }
+    .d-btn:hover { background: var(--panel-3); }
+    .d-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .d-btn.primary:hover { filter: brightness(.94); }
+    .d-btn.gcr { border-color: color-mix(in srgb, var(--rel) 55%, var(--border-2)); }
+
+    .d-sec { padding-block: 30px 6px; }
+    .d-sec > h2 { font-size: clamp(20px, 3vw, 26px); letter-spacing: -.015em; margin-bottom: 6px; }
+    .d-sec > p.sub { color: var(--text-dim); max-width: 66ch; margin-bottom: 14px; }
+
+    .chain { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+    .chain li { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; position: relative;
+      border-top: 3px solid var(--c); display: grid; gap: 4px; }
+    .chain .ag { font: 600 12px/1.2 var(--mono); color: var(--c); letter-spacing: .04em; text-transform: uppercase; }
+    .chain strong { font-size: 16px; }
+    .chain span.dim { font-size: 14px; }
+    .chain li.lead { --c: var(--accent); background: var(--panel-2); }
+    :root[data-theme="light"] .chain li.lead { --c: var(--lead); }
+
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat b { display: block; font: 600 clamp(24px, 4vw, 32px)/1.1 var(--mono); letter-spacing: -.02em; }
+    .stat span { color: var(--text-dim); font-size: 14px; }
+
+    .cols { display: grid; gap: 10px; grid-template-columns: 1fr; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: grid; gap: 6px; }
+    .card h3 { font-size: 16px; }
+    .card p { color: var(--text-dim); font-size: 14.5px; }
+    .gsvc { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .gsvc li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 14.5px; color: var(--text-dim); }
+    .gsvc li b { color: var(--text); font-weight: 600; }
+    .gsvc li::before { content: "✦"; color: var(--accent); }
+    :root[data-theme="light"] .gsvc li::before { color: var(--rel); }
+
+    .d-foot { margin-top: 34px; border-top: 1px solid var(--border); padding: 18px 0 calc(28px + env(safe-area-inset-bottom)); color: var(--text-dim); font-size: 13.5px; }
+    .d-foot .d-wrap { display: grid; gap: 8px; }
+
+    @media (min-width: 700px) {
+      .d-hero { padding-top: 44px; }
+      .chain { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(4, 1fr); }
+      .cols { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1000px) {
+      .chain { grid-template-columns: repeat(5, 1fr); } .chain li.lead { grid-column: 1 / -1; }
+      /* Wide screens: text left, video right, so the video is on the first screen. */
+      .d-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 36px; align-items: start; padding-top: 36px;
+        grid-template-areas: "eye vid" "h1 vid" "lede vid" "ctas vid" "note vid"; grid-template-rows: auto auto auto auto 1fr; }
+      .d-hero .eyebrow { grid-area: eye; } .d-hero h1 { grid-area: h1; font-size: clamp(32px, 3.3vw, 46px); }
+      .d-hero .d-lede { grid-area: lede; font-size: 17px; } .d-hero .player { grid-area: vid; margin-top: 0; }
+      .d-hero .d-ctas { grid-area: ctas; padding-top: 4px; } .d-hero .d-note { grid-area: note; }
+    }
+    @media (max-width: 520px) { .d-bar .hide-sm { display: none; } .d-btn { flex: 1 1 100%; justify-content: center; } }
+    @media (prefers-reduced-motion: reduce) { .play { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#video">Skip to the video</a>
+  <header class="d-bar">
+    <div class="d-wrap">
+      <a class="brand" href="/" aria-label="Avirat live plant"><span class="brand-mark" aria-hidden="true">अविरत</span><span>Avirat</span></a>
+      <nav aria-label="Demo page">
+        <a class="d-btn hide-sm" href="/">Open the live plant</a>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch light or dark theme" title="Theme">◐</button>
+      </nav>
+    </div>
+    <div class="threads5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <main>
+    <section class="d-wrap d-hero" aria-labelledby="d-title">
+      <p class="eyebrow">BUILD 2036 · TiE Global Summit 2026 · Frontier 04: Manufacturing Renaissance</p>
+      <h1 id="d-title">Six AI agents keep the factory running. <em>One plan.</em> A named person decides.</h1>
+      <p class="d-lede">Avirat (अविरत, “without pause”) watches machines, robots, quality cameras and suppliers at once. It links a worn robot
+        joint to off-target welds and a late EV order, <b>tests every fix on a digital twin, and hands a person one plan in rupees</b>.</p>
+
+      <div class="player" id="video">
+        <button type="button" id="play" aria-label="Play the Avirat demo video">
+          <img id="poster" src="/static/video/avirat-demo-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"
+               onerror="this.onerror=null; this.src='/static/deck/shots/floor-pth.jpg'">
+          <span class="play" aria-hidden="true"><i>▶</i>Play the demo</span>
+          <span class="cap">Avirat · 3-minute walkthrough of the live prototype</span>
+        </button>
+      </div>
+
+      <div class="d-ctas">
+        <a class="d-btn primary" href="/">Open the live plant →</a>
+        <a class="d-btn" href="/#/judges">For judges: the brief, one click each</a>
+        <a class="d-btn" href="/deck">Deck</a>
+        <a class="d-btn" id="yt-link" href="#" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
+        <a class="d-btn" id="gh-link" href="#" target="_blank" rel="noopener" hidden>Source code</a>
+      </div>
+      <p class="tiny faint d-note">No sign-in needed. Every visitor gets a private copy of the simulated plant, so you can approve plans, change the autonomy level and run drills freely.</p>
+    </section>
+
+    <section class="d-wrap d-sec" aria-labelledby="chain-h">
+      <h2 id="chain-h">One problem, six lenses, one plan</h2>
+      <p class="sub">The six agents look at the same plant at the same time, one per phrase of the brief. The Lead links what they find and writes
+        plan cards whose impact the plant simulator computes, not the language model.</p>
+      <ol class="chain">
+        <li style="--c: var(--robo)"><span class="ag">Robotics</span><strong>A robot's shoulder gearbox is wearing</strong><span class="dim">RBT-702 at Pithampur: J2 vibration, motor current and path error rise; trip expected in about 2–3 days, with a range.</span></li>
+        <li style="--c: var(--qual)"><span class="ag">Quality</span><strong>Welds drift off target</strong><span class="dim">Weld-offset scrap at several times its normal; Gemini vision boxes defects on part photos and on the inline conveyor.</span></li>
+        <li style="--c: var(--sup)"><span class="ag">Supply chain</span><strong>The EV tray order is at risk</strong><span class="dim">The spare reducer is 14 h away in Pune; the supplier map shows what a stock-out at the Chennai distributor would cost.</span></li>
+        <li style="--c: var(--rel)"><span class="ag">Predictive maintenance</span><strong>A spindle in Pune shows the same pattern</strong><span class="dim">VMC-204's bearing: chatter-mark scrap and a customer order; the repair cannot start before its bearing arrives.</span></li>
+        <li style="--c: var(--ene)"><span class="ag">Energy</span><strong>Worn machines waste power</strong><span class="dim">More kWh per good part, and a night-time air leak worth about ₹7.7 lakh a year.</span></li>
+        <li class="lead"><span class="ag">Avirat Lead · the plan</span><strong>Slow RBT-702 now, bring the reducer, swap it in a planned stop</strong><span class="dim">At autonomy L3 the policy approves the low-risk steps by itself; the lock-out repair always waits for a named person.</span></li>
+      </ol>
+    </section>
+
+    <section class="d-wrap d-sec" aria-labelledby="num-h">
+      <h2 id="num-h">Measured on the live prototype</h2>
+      <div class="stats">
+        <div class="stat"><b>6 + 1</b><span>Gemini agents: six specialists and a Lead</span></div>
+        <div class="stat"><b>40+</b><span>real tool calls in a typical walk, zero rules fallbacks on a healthy model</span></div>
+        <div class="stat"><b>L0–L4</b><span>autonomy levels, live; L5 lights-sparse factory is the 2036 roadmap</span></div>
+        <div class="stat"><b>≈ ₹93 lakh</b><span>a year saved by one 40-machine MSME on default, sourced assumptions</span></div>
+      </div>
+    </section>
+
+    <section class="d-wrap d-sec" aria-labelledby="why-h">
+      <h2 id="why-h">Why plants can trust it</h2>
+      <div class="cols">
+        <div class="card"><h3>Checked before it is approved</h3><p>Numbers on plan cards come from the plant simulator; robot programs pass a deterministic safety check (reach, weight, speed near people) before anyone can deploy them.</p></div>
+        <div class="card"><h3>People set the level</h3><p>A named person approves cards or sets the autonomy level. Lock-out repairs are never automatic, a frozen sensor never sends a crew, and every step is in the audit log.</p></div>
+        <div class="card"><h3>Built for Indian plants</h3><p>Rupees with lakh and crore, Hindi and Marathi voice for technicians, robot tasks spoken in Hindi, and a go-to-market cluster by cluster: Pithampur–Indore, Pune–Chakan.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="d-foot">
+    <div class="d-wrap">
+      <p><b>Avirat</b> by Aidhunik Labs, for BUILD 2036, the official hackathon of the TiE Global Summit 2026.</p>
+      <p>All plant, customer and supplier data is synthetic: a fictional company, Meridian Precision Components, with plants in Pune, Chakan, Pithampur and Rayong.</p>
+      <p><a href="/">Live plant</a> · <a href="/#/judges">For judges</a> · <a href="/deck">Deck</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var H = window.GEMBA_HOSTING || {};
+      var mp4 = "/static/video/avirat-demo.mp4";
+      var yt = H.video_id || "";
+      if (yt) { var y = document.getElementById("yt-link"); y.href = "https://youtu.be/" + encodeURIComponent(yt); y.hidden = false; }
+      if (H.github) { var g = document.getElementById("gh-link"); g.href = H.github; g.hidden = false; }
+      var btn = document.getElementById("play");
+      btn.addEventListener("click", function () {
+        var v = document.createElement("video");
+        v.src = mp4; v.controls = true; v.autoplay = true; v.playsInline = true; v.poster = document.getElementById("poster").src;
+        v.onerror = function () {
+          if (yt) {
+            var f = document.createElement("iframe");
+            f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(yt) + "?autoplay=1&rel=0&playsinline=1";
+            f.title = "Avirat demo video"; f.allow = "autoplay; encrypted-media; picture-in-picture; web-share"; f.allowFullscreen = true;
+            v.replaceWith(f);
+          } else {
+            var d = document.createElement("div"); d.className = "soon";
+            d.innerHTML = "<p>The video is being published. Meanwhile, <a href='/'>open the live plant</a> or the <a href='/#/judges'>judges page</a>.</p>";
+            v.replaceWith(d);
+          }
+        };
+        btn.replaceWith(v);
+        v.focus();
+      });
+      var tb = document.getElementById("theme-btn");
+      tb.addEventListener("click", function () {
+        var r = document.documentElement, t = r.dataset.theme === "light" ? "dark" : "light";
+        r.dataset.theme = t; try { localStorage.setItem("gemba-theme", t); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

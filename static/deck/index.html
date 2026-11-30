@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Avirat · BUILD 2036 deck</title>
+  <meta name="description" content="Avirat by Aidhunik Labs: the BUILD 2036 prototype submission deck (Frontier 04, Manufacturing Renaissance).">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Avirat · BUILD 2036 prototype submission deck">
+  <meta property="og:image" content="https://avirat.aidhunik.com/static/deck/slides/slide-01.jpg">
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* The deck viewer uses the template's own palette: ink, TiE red, white. */
+    :root { --ink: #202729; --muted: #5f6368; --red: #e00000; --line: #e3e5e8; --card: #f5f6f8; --bg: #ffffff; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Poppins, system-ui, sans-serif; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    header { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; flex-wrap: wrap; padding-block: 8px; }
+    .brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; font-weight: 600; font-size: 18px; }
+    .brand span { color: var(--red); font-weight: 600; }
+    .grow { flex: 1 1 auto; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line);
+      text-decoration: none; font-size: 14px; font-weight: 500; background: #fff; }
+    .btn:hover { border-color: var(--ink); }
+    .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+    .intro { padding: 28px 0 12px; }
+    .eyebrow { margin: 0 0 6px; color: var(--red); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); line-height: 1.15; font-weight: 600; }
+    .lede { margin: 0; color: var(--muted); max-width: 62ch; font-size: 15px; line-height: 1.6; }
+    ol.slides { list-style: none; margin: 18px 0 48px; padding: 0; display: grid; gap: 22px; }
+    .slide { margin: 0; }
+    .slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 10px;
+      box-shadow: 0 10px 30px -18px rgba(32,39,41,.45); background: var(--card); }
+    .slide figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .slide figcaption b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+    footer { border-top: 1px solid var(--line); padding: 18px 0 28px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 560px) { .btn { flex: 1 1 auto; justify-content: center; } header .wrap { gap: 8px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Avirat live prototype">Avirat <span>अविरत</span></a>
+      <div class="grow"></div>
+      <a class="btn primary" href="/static/deck/Avirat_BUILD2036_Submission.pdf">Download PDF</a>
+      <a class="btn" href="/static/deck/Avirat_BUILD2036_Submission.pptx">PPTX</a>
+      <a class="btn" href="/">Open the live prototype →</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">BUILD 2036 · Frontier 04 · Manufacturing Renaissance</p>
+      <h1>Prototype submission deck</h1>
+      <p class="lede">Avirat by Aidhunik Labs: six Gemini agents keep an Indian factory running. The 17 slides below follow the official
+        BUILD 2036 template. Everything shown is the working prototype at avirat.aidhunik.com; all plant data is simulated.</p>
+    </section>
+    <ol class="slides" id="slides"></ol>
+  </main>
+  <footer><div class="wrap">Avirat (अविरत) by Aidhunik · <a href="/">avirat.aidhunik.com</a> · <a href="/#/judges">For judges</a> · <a href="/demo">Demo video</a></div></footer>
+  <script>
+    // One figure per slide; titles double as alt text so the deck reads without images too.
+    const TITLES = [
+      "Cover: Avirat, team Aidhunik Labs, Manufacturing Renaissance",
+      "Brief: six AI agents that keep an Indian factory running",
+      "Opportunity: the costliest problems cross departments; today's tools stop at one",
+      "Features: every phrase of the brief is a working screen",
+      "Process flow: from a sensor signal to an approved fix, in one loop",
+      "Screens: designed for the control room and the shop floor",
+      "Architecture: one container, with Gemini behind deterministic guardrails",
+      "Technologies: Gemini for language; maths and checks for everything else",
+      "Cost: about ₹15,000 per machine to connect, ₹2,400 a month to run",
+      "Snapshots: six agents, a robot cell and vision QC, live",
+      "Snapshots: supply drills, robot health and the autonomy dial",
+      "Performance: measured on the live prototype, 30 November 2026",
+      "Future: from today's L2 to a lights-sparse factory by 2036",
+      "Links: try it yourself, live, no login",
+      "Impact case: one 40-machine supplier saves about ₹93 lakh a year",
+      "Business model: land one line, then grow cluster by cluster",
+      "Thank you",
+    ];
+    const list = document.getElementById("slides");
+    TITLES.forEach((t, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      const li = document.createElement("li");
+      li.innerHTML = `<figure class="slide" id="slide-${i + 1}"><img src="/static/deck/slides/slide-${n}.jpg" width="1600" height="900"
+        loading="${i < 2 ? "eager" : "lazy"}" alt=""><figcaption><b>${i + 1}</b></figcaption></figure>`;
+      li.querySelector("img").alt = t;
+      li.querySelector("figcaption").append(t);
+      list.append(li);
+    });
+  </script>
+</body>
+</html>
